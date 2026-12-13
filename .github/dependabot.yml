@@ -17,5 +17,10 @@ updates:
       interval: "weekly"
     groups:
       python:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      python-security-updates:
+        applies-to: security-updates
         patterns:
           - "*"
