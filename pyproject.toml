@@ -2,7 +2,7 @@
 name = "alembic-check"
 version = "0.1.0"
 description = "A pre-commit hook for Alembic migration tool that ensures database migration integrity and best practices"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Filippos Pavlopoulos", email = "philpavlop@gmail.com" }]
 
@@ -24,7 +24,7 @@ include = ["alembic_check*"]
 
 [tool.ruff]
 line-length = 80
-target-version = "py38"
+target-version = "py311"
 select = [
     "A001",
     "PLW0406",
