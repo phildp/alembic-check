@@ -13,7 +13,6 @@ Usage:
 import re
 import sys
 from pathlib import Path
-from typing import Dict, Optional, Tuple, List
 
 from alembic_check.exceptions import (
     CircularDependencyError,
@@ -26,7 +25,7 @@ from alembic_check.exceptions import (
 )
 
 
-def read_migration_file(file_path: Path) -> Tuple[str, Optional[str]]:
+def read_migration_file(file_path: Path) -> tuple[str, str | None]:
     """
     Reads a migration file and extract revision and down_revision.
 
@@ -62,7 +61,7 @@ def read_migration_file(file_path: Path) -> Tuple[str, Optional[str]]:
     return revision, down_revision
 
 
-def build_migration_chain(migrations_dir: Path) -> Dict[str, Optional[str]]:
+def build_migration_chain(migrations_dir: Path) -> dict[str, str | None]:
     """
     Builds a migration chain from a directory of migration files.
 
@@ -74,7 +73,7 @@ def build_migration_chain(migrations_dir: Path) -> Dict[str, Optional[str]]:
     :raises: MigrationFileError: If the migrations directory doesn't exist or if any file is malformed.
     :raises: DuplicateRevisionError: If duplicate revisions are found.
     """
-    migrations: Dict[str, Optional[str]] = {}
+    migrations: dict[str, str | None] = {}
 
     for file_path in migrations_dir.glob("*.py"):
         if file_path.name == "__init__.py":
@@ -106,7 +105,7 @@ def build_migration_chain(migrations_dir: Path) -> Dict[str, Optional[str]]:
 
 
 def validate_migration_chain(
-    migrations: Dict[str, Optional[str]],
+    migrations: dict[str, str | None],
 ) -> None:
     """
     Validates that migrations form a valid chain.
@@ -143,7 +142,7 @@ def validate_migration_chain(
             )
 
     # Check for circular dependencies
-    def check_cycle(start_revision: str) -> Optional[list[str]]:
+    def check_cycle(start_revision: str) -> list[str] | None:
         """Check if there's a cycle starting from the given revision."""
         path = []
         current = start_revision
@@ -168,7 +167,7 @@ def validate_migration_chain(
             )
 
     # Check for duplicate down_revisions
-    down_revisions: Dict[str, list[str]] = {}
+    down_revisions: dict[str, list[str]] = {}
     for rev, down in sorted_migrations:
         if down is not None:
             down_revisions.setdefault(down, []).append(rev)
@@ -201,7 +200,7 @@ def run_checks(migrations_dir: Path) -> int:
 
 
 def has_migration_changes(
-    staged_files: List[str], migrations_dir: Path
+    staged_files: list[str], migrations_dir: Path
 ) -> bool:
     """
     Check if any staged files are in the migrations directory.
